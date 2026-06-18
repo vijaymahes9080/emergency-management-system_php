@@ -162,7 +162,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `username`, `password`, `joined`, `state`, `phone`, `user_id`, `address`, `photo`) VALUES
-(23, 'Vijay Mahes', 'vijaymahes9080@gmail.com', 'jona', 'jona', '', 'Abuja', '9080000000', '3253', '', '');
+(23, 'Vijay Mahes', 'vijaymahes9080@gmail.com', 'vijay', 'vijay', '', 'Abuja', '9080000000', '3253', '', '');
 
 --
 -- Indexes for dumped tables

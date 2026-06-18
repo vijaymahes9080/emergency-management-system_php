@@ -49,8 +49,8 @@ To set up the Emergency Management System locally, follow these steps:
    Password: 12345 <br>
 
 - Users: <br>
-   Username: jona <br>
-   Password: jona <br>
+   Username: vijay <br>
+   Password: vijay <br>
 
 
 ## Contributing
