@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <title>EMS - Admin Project Information</title>
+    <link rel="stylesheet" type="text/css" href="../users/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../users/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="../users/assets/css/style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Navigation header -->
+        <div class="header">
+            <div class="header-left">
+                <a href="../../index.html" class="logo">
+                    <img src="../users/assets/img/logo.png" width="35" height="35" alt=""> <span>EMS Demo</span>
+                </a>
+            </div>
+            <a id="toggle_btn" href="javascript:void(0);"><i class="fa fa-bars"></i></a>
+            <a id="mobile_btn" class="mobile_btn float-left" href="#sidebar"><i class="fa fa-bars"></i></a>
+            <ul class="nav user-menu float-right">
+                <li class="nav-item dropdown has-arrow">
+                    <a href="#" class="dropdown-toggle nav-link user-link" data-toggle="dropdown">
+                        <span class="user-img">
+                            <img class="rounded-circle" src="../users/assets/img/user.jpg" width="24" alt="User">
+                            <span class="status online"></span>
+                        </span>
+                        <span>Vijay Mahes</span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="information.html">Developer Info</a>
+                        <a class="dropdown-item" href="javascript:void(0);" onclick="logout()">Logout</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-inner slimscroll">
+                <div id="sidebar-menu" class="sidebar-menu">
+                    <ul>
+                        <li class="menu-title">Main</li>
+                        <li>
+                            <a href="dashboard.html"><i class="fa fa-dashboard"></i> <span>Dashboard</span></a>
+                        </li>
+                        <li class="active">
+                            <a href="information.html"><i class="fa fa-info-circle"></i> <span>Project Information</span></a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0);" onclick="logout()"><i class="fa fa-power-off"></i> <span>Logout</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-wrapper">
+            <div class="content">
+                <div class="row">
+                    <div class="col-sm-7 col-6">
+                        <h4 class="page-title">About Developer</h4>
+                    </div>
+                </div>
+                <div class="card-box profile-header">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="profile-view">
+                                <div class="profile-img-wrap">
+                                    <div class="profile-img">
+                                        <a href="#"><img class="avatar" src="1669535676667.jpg" alt="Developer Avatar"></a>
+                                    </div>
+                                </div>
+                                <div class="profile-basic">
+                                    <div class="row">
+                                        <div class="col-md-5">
+                                            <div class="profile-info-left">
+                                                <h3 class="user-name m-t-0 mb-0">Vijay Mahes</h3>
+                                                <div class="staff-id">Developer</div>
+                                                <small class="staff-id">Abstract</small><br>
+                                                <small class="text-muted">The program will enable its users to contact and send out reports regarding an immediate incident being observed or an emergency situation such as a vehicle accidents, criminal activities and health scare. The program will also include features and functions such as user-friendly interface, GPS (Global Positioning System) to be able to retrieve accurate and present time and location of the observed incident or situation. There are currently some existing Emergency type applications in the market today, but none of them has yet to adequately fulfill and effectively compliment the users in cities of India, where our targeted clients are based. The goal of this project is to provide a superior and a more competent Emergency Management System compared to the existing apps around.</small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <ul class="personal-info">
+                                                <li>
+                                                    <span class="title">Project Topic:</span>
+                                                    <span class="text">Design and Implementation of An Emergency Management System</span>
+                                                </li>
+                                                <li>
+                                                    <span class="title">Email:</span>
+                                                    <span class="text"><a href="#">vijaymahes9080@gmail.com</a></span>
+                                                </li>
+                                                <li>
+                                                    <span class="title">Phone:</span>
+                                                    <span class="text">+91 90800 00000</span>
+                                                </li>
+                                                <li>
+                                                    <span class="title">Address:</span>
+                                                    <span class="text">India</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>                        
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-tabs">
+                    <ul class="nav nav-tabs nav-tabs-bottom">
+                        <li class="nav-item"><a class="nav-link active" href="#about-cont" data-toggle="tab">About Project</a></li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <div class="tab-pane show active" id="about-cont">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="card-box">
+                                        <h3 class="card-title">Project Information</h3>
+                                        <div class="experience-box">
+                                            <p>The online emergency management system designed and implemented is aimed at improving the country's emergency response capabilities. The system includes features such as real-time communication and messaging, resource management, mapping and geospatial analysis, automated alerts, and data management and reporting. The system architecture consists of three layers:<br>
+                                            1. Presentation <br>
+                                            2. Application <br>
+                                            3. Data <br>
+                                            This program is developed using HTML/CSS, JavaScript, for frontend while the backend is built on PHP, and MySQL. The system was tested using unit testing, integration testing, and system testing to ensure it met the requirements and specifications outlined in the system design. The successful implementation of this system is expected to lead to a more efficient and effective emergency management system, ultimately saving lives and minimizing the impact of disasters.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="../users/assets/js/jquery-3.2.1.min.js"></script>
+    <script src="../users/assets/js/popper.min.js"></script>
+    <script src="../users/assets/js/bootstrap.min.js"></script>
+    <script src="../users/assets/js/jquery.slimscroll.js"></script>
+    <script src="../users/assets/js/app.js"></script>
+    <script>
+        function logout() {
+            localStorage.removeItem('ems_admin_logged');
+            window.location.href = 'sign-in.html';
+        }
+    </script>
+</body>
+</html>

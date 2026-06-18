@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <title>EMS - Agency Login Demo</title>
+    <link rel="stylesheet" type="text/css" href="../users/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="../users/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="../users/assets/css/style.css">
+    <style>
+        .demo-badge {
+            background: rgba(225, 36, 84, 0.1);
+            color: #e12454;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            border: 1px solid rgba(225, 36, 84, 0.2);
+            margin-bottom: 20px;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper account-wrapper">
+        <div class="account-page">
+            <div class="account-center">
+                <div class="account-box">
+                    <form id="loginForm" class="form-signin">
+                        <div class="account-logo">
+                            <a href="../../index.html"><img src="../users/assets/img/logo-dark.png" alt="EMS Logo"></a>
+                            <br>
+                            <p>EMERGENCY MANAGEMENT SYSTEM</p>
+                            <span class="badge badge-info">RESPONSE AGENCY PORTAL DEMO</span>
+                        </div>
+                        
+                        <div class="demo-badge">
+                            <strong>Demo Credentials:</strong><br>
+                            Username: <code style="color: #e12454;">police</code> | Password: <code style="color: #e12454;">12345</code>
+                        </div>
+
+                        <div id="errorMsg" class="alert alert-danger" style="display: none;"></div>
+
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="username" autofocus="" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="password" class="form-control" required>
+                        </div>
+                       
+                        <div class="form-group text-center">
+                            <button type="submit" class="btn btn-primary account-btn">Login</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var user = document.getElementById('username').value.trim();
+            var pass = document.getElementById('password').value.trim();
+            
+            if (user === 'police' && pass === '12345') {
+                localStorage.setItem('ems_agency_logged', 'true');
+                localStorage.setItem('ems_agency_name', 'Police Response Force');
+                window.location.href = 'dashboard.html';
+            } else {
+                var errDiv = document.getElementById('errorMsg');
+                errDiv.textContent = 'Incorrect credentials. Please use police / 12345 for the demo.';
+                errDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

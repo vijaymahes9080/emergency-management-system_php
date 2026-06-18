@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <title>EMS - Citizen Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/select2.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap-datetimepicker.min.css">
+    <link rel="stylesheet" type="text/css" href="assets/css/style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- Navigation header -->
+        <div class="header">
+            <div class="header-left">
+                <a href="../../index.html" class="logo">
+                    <img src="assets/img/logo.png" width="35" height="35" alt=""> <span>EMS Demo</span>
+                </a>
+            </div>
+            <a id="toggle_btn" href="javascript:void(0);"><i class="fa fa-bars"></i></a>
+            <a id="mobile_btn" class="mobile_btn float-left" href="#sidebar"><i class="fa fa-bars"></i></a>
+            <ul class="nav user-menu float-right">
+                <li class="nav-item dropdown has-arrow">
+                    <a href="#" class="dropdown-toggle nav-link user-link" data-toggle="dropdown">
+                        <span class="user-img">
+                            <img class="rounded-circle" src="assets/img/user.jpg" width="24" alt="User">
+                            <span class="status online"></span>
+                        </span>
+                        <span id="headerUserName">Vijay Mahes</span>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a class="dropdown-item" href="information.html">Developer Info</a>
+                        <a class="dropdown-item" href="javascript:void(0);" onclick="logout()">Logout</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-inner slimscroll">
+                <div id="sidebar-menu" class="sidebar-menu">
+                    <ul>
+                        <li class="menu-title">Main</li>
+                        <li class="active">
+                            <a href="dashboard.html"><i class="fa fa-dashboard"></i> <span>Dashboard</span></a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0);" onclick="showReportModal()"><i class="fa fa-bell"></i> <span>Report Emergency</span></a>
+                        </li>
+                        <li>
+                            <a href="information.html"><i class="fa fa-info-circle"></i> <span>Project Information</span></a>
+                        </li>
+                        <li>
+                            <a href="javascript:void(0);" onclick="logout()"><i class="fa fa-power-off"></i> <span>Logout</span></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="page-wrapper">
+            <div class="content">
+                <div class="row">
+                    <!-- Resolved widget -->
+                    <div class="col-md-6 col-sm-6 col-lg-6 col-xl-4">
+                        <div class="dash-widget">
+                            <span class="dash-widget-bg1" style="background-color: #28a745;"><i class="fa fa-check-circle" aria-hidden="true"></i></span>
+                            <div class="dash-widget-info text-right">
+                                <h3 id="resolvedCount">3</h3>
+                                <span class="widget-title1" style="background-color: #28a745;">Resolved Emergencies <i class="fa fa-check" aria-hidden="true"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pending widget -->
+                    <div class="col-md-6 col-sm-6 col-lg-6 col-xl-4">
+                        <div class="dash-widget">
+                            <span class="dash-widget-bg4" style="background-color: #dc3545;"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i></span>
+                            <div class="dash-widget-info text-right">
+                                <h3 id="pendingCount">1</h3>
+                                <span class="widget-title4" style="background-color: #dc3545;">Pending Cases <i class="fa fa-hourglass-half" aria-hidden="true"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Reports Section -->
+                <div class="row" style="margin-top: 20px;">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white" style="display: flex; justify-content: space-between; align-items: center;">
+                                <h4 class="card-title mb-0 d-inline-block text-white">Your Reported Emergencies</h4>
+                                <button class="btn btn-success btn-sm" onclick="showReportModal()"><i class="fa fa-plus"></i> File New Report</button>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table mb-0 table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Report ID</th>
+                                                <th>Agency</th>
+                                                <th>Category</th>
+                                                <th>Severity</th>
+                                                <th>Date</th>
+                                                <th>Status</th>
+                                                <th>Description</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="reportsTableBody">
+                                            <!-- Dynamically populated -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Responding Agencies List -->
+                <div class="row" style="margin-top: 20px;">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title mb-0">Active Responding Agencies</h4>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Agency</th>
+                                                <th>Contact Email</th>
+                                                <th>Emergency Line</th>
+                                                <th>Location</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Police Force</strong></td>
+                                                <td>police@gmail.com</td>
+                                                <td><span class="badge badge-danger" style="font-size: 13px;">090637889</span></td>
+                                                <td>Abuja HQ</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Federal Fire Service</strong></td>
+                                                <td>ffs@gmail.com</td>
+                                                <td><span class="badge badge-danger" style="font-size: 13px;">0907657688</span></td>
+                                                <td>Kogi Station</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>EFCC</strong></td>
+                                                <td>efcc@gmail.com</td>
+                                                <td><span class="badge badge-danger" style="font-size: 13px;">09063633140</span></td>
+                                                <td>Maitama</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Federal Medical Center</strong></td>
+                                                <td>fmc@gmail.com</td>
+                                                <td><span class="badge badge-danger" style="font-size: 13px;">090787887</span></td>
+                                                <td>Central Area</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Emergency Modal -->
+    <div class="modal fade" id="reportModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Report New Emergency Incident</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <form id="emergencyForm">
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label>Target Agency</label>
+                            <select class="form-control" id="agencySelect" required>
+                                <option value="Police Force">Police Force</option>
+                                <option value="Federal Fire Service">Federal Fire Service</option>
+                                <option value="Federal Medical Center">Federal Medical Center</option>
+                                <option value="EFCC">EFCC</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Emergency Category</label>
+                            <select class="form-control" id="categorySelect" required>
+                                <option value="Accident">Accident</option>
+                                <option value="Fire Outbreak">Fire Outbreak</option>
+                                <option value="Medical Emergency">Medical Emergency</option>
+                                <option value="Armed Robbery">Armed Robbery</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Case Severity</label>
+                            <select class="form-control" id="severitySelect" required>
+                                <option value="Normal">Normal</option>
+                                <option value="Critical">Critical</option>
+                                <option value="Danger">Danger</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Location (State/Address)</label>
+                            <input type="text" class="form-control" id="locationInput" placeholder="e.g. Maitama, Abuja" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Incident Description</label>
+                            <textarea class="form-control" id="descInput" rows="3" placeholder="Provide details of the emergency..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-danger">Submit Emergency Report</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/jquery-3.2.1.min.js"></script>
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery.slimscroll.js"></script>
+    <script src="assets/js/app.js"></script>
+
+    <script>
+        // Redirect if not logged in
+        if (localStorage.getItem('ems_user_logged') !== 'true') {
+            window.location.href = 'sign-in.html';
+        }
+
+        // Initialize default reports in localStorage if not exists
+        var defaultReports = [
+            { id: 'EMS-4829', agency: 'Police Force', category: 'Accident', severity: 'Normal', date: '29-05-2023', status: 'Resolved', desc: 'Car collision on the main highway.' },
+            { id: 'EMS-7839', agency: 'Federal Fire Service', category: 'Fire Outbreak', severity: 'Danger', date: '18-05-2023', status: 'Resolved', desc: 'Gas cylinder explosion in residential area.' },
+            { id: 'EMS-8287', agency: 'EFCC', category: 'Armed Robbery', severity: 'Critical', date: '17-05-2023', status: 'Resolved', desc: 'Attempted break-in at bank branch.' },
+            { id: 'EMS-9430', agency: 'Federal Medical Center', category: 'Medical Emergency', severity: 'Critical', date: '18-06-2026', status: 'Pending', desc: 'Suspected severe stroke victim needs immediate ambulance.' }
+        ];
+
+        if (!localStorage.getItem('ems_reports')) {
+            localStorage.setItem('ems_reports', JSON.stringify(defaultReports));
+        }
+
+        // Load & Render reports
+        function renderReports() {
+            var reports = JSON.parse(localStorage.getItem('ems_reports'));
+            var resolved = 0;
+            var pending = 0;
+            var html = '';
+
+            reports.forEach(function(report) {
+                if (report.status === 'Resolved') {
+                    resolved++;
+                } else {
+                    pending++;
+                }
+
+                var badgeClass = report.status === 'Resolved' ? 'badge-success' : 'badge-danger';
+                var severityBadge = 'badge-secondary';
+                if (report.severity === 'Critical') severityBadge = 'badge-warning';
+                if (report.severity === 'Danger') severityBadge = 'badge-danger';
+
+                html += '<tr>' +
+                    '<td><strong>' + report.id + '</strong></td>' +
+                    '<td>' + report.agency + '</td>' +
+                    '<td>' + report.category + '</td>' +
+                    '<td><span class="badge ' + severityBadge + '">' + report.severity + '</span></td>' +
+                    '<td>' + report.date + '</td>' +
+                    '<td><span class="badge ' + badgeClass + '">' + report.status + '</span></td>' +
+                    '<td>' + report.desc + '</td>' +
+                    '</tr>';
+            });
+
+            document.getElementById('reportsTableBody').innerHTML = html;
+            document.getElementById('resolvedCount').textContent = resolved;
+            document.getElementById('pendingCount').textContent = pending;
+        }
+
+        renderReports();
+
+        // Show report modal
+        function showReportModal() {
+            $('#reportModal').modal('show');
+        }
+
+        // Handle Report Submission
+        document.getElementById('emergencyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var agency = document.getElementById('agencySelect').value;
+            var category = document.getElementById('categorySelect').value;
+            var severity = document.getElementById('severitySelect').value;
+            var location = document.getElementById('locationInput').value;
+            var desc = document.getElementById('descInput').value;
+            
+            var today = new Date();
+            var dateStr = String(today.getDate()).padStart(2, '0') + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + today.getFullYear();
+            var newId = 'EMS-' + Math.floor(1000 + Math.random() * 9000);
+
+            var newReport = {
+                id: newId,
+                agency: agency,
+                category: category,
+                severity: severity,
+                date: dateStr,
+                status: 'Pending',
+                desc: desc + ' (Location: ' + location + ')'
+            };
+
+            var reports = JSON.parse(localStorage.getItem('ems_reports'));
+            reports.unshift(newReport); // Add to the top
+            localStorage.setItem('ems_reports', JSON.stringify(reports));
+
+            $('#reportModal').modal('hide');
+            document.getElementById('emergencyForm').reset();
+            renderReports();
+
+            alert('Incident successfully reported! Emergency response teams have been notified.');
+        });
+
+        // Logout
+        function logout() {
+            localStorage.removeItem('ems_user_logged');
+            window.location.href = 'sign-in.html';
+        }
+    </script>
+</body>
+</html>
